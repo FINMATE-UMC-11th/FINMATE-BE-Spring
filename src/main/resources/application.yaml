@@ -1,3 +1,17 @@
 spring:
   application:
     name: finmate
+  config:
+    import: "optional:file:./.env[.properties]"
+  profiles:
+    active: ${APP_PROFILE:local}
+  datasource:
+    url: jdbc:postgresql://127.0.0.1:${DB_PORT:5432}/${DB_NAME}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    hikari:
+      connection-init-sql: "SET TIME ZONE 'Asia/Seoul'"
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update   # Flyway 도입 후 validate
