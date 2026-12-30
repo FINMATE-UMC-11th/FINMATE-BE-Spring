@@ -1,0 +1,20 @@
+language: "ko-KR"
+reviews:
+  profile: "chill"
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  auto_review:
+    enabled: true
+    drafts: false
+    base_branches:
+      - develop
+      - main
+  path_instructions:
+    - path: "**/*"
+      instructions: |
+        - 비밀키·토큰·비밀번호가 코드나 설정 파일에 하드코딩되어 있으면 반드시 지적한다.
+        - 로그·예외 메시지에 개인정보나 계약 필드 값이 남는지 확인한다.
+        - 개인 데이터를 조회·수정·삭제하는 API에서 요청자의 소유권을 확인하는지 점검한다.
+chat:
+  auto_reply: true
