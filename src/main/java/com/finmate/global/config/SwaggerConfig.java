@@ -15,7 +15,7 @@ import io.swagger.v3.oas.models.servers.Server;
 @Configuration
 public class SwaggerConfig {
 
-	private static final String JWT_SCHEME_NAME = "JWT Authentication";
+	private static final String JWT_SCHEME_NAME = "JWT-Authentication";
 
 	@Bean
 	public OpenAPI openAPI() {

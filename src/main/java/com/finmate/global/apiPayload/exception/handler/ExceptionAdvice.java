@@ -102,7 +102,13 @@ public class ExceptionAdvice extends ResponseEntityExceptionHandler {
 				? GeneralErrorCode.INVALID_INPUT_VALUE
 				: GeneralErrorCode.INTERNAL_SERVER_ERROR;
 		};
-		log.warn("{}: {}", e.getClass().getSimpleName(), statusCode.value());
+
+		if (statusCode.is5xxServerError()) {
+			log.error("MVC internal error: {}", statusCode.value(), e);   // 마지막 인자 e → 스택 트레이스 출력
+		} else {
+			log.warn("{}: {}", e.getClass().getSimpleName(), statusCode.value());
+		}
+
 		return ResponseEntity.status(statusCode).headers(headers).body(ApiResponse.createFailureBody(code));
 	}
 
