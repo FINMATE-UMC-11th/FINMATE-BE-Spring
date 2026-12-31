@@ -20,3 +20,10 @@ spring:
     open-in-view: false
     hibernate:
       ddl-auto: update   # Flyway 도입 후 validate
+
+springdoc:
+  default-produces-media-type: application/json
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: method
