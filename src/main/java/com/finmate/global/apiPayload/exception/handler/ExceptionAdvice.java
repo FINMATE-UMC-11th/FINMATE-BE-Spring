@@ -9,6 +9,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -86,6 +87,18 @@ public class ExceptionAdvice extends ResponseEntityExceptionHandler {
 	public ApiResponse<Void> handleTypeMismatch(MethodArgumentTypeMismatchException e) {
 		log.warn("MethodArgumentTypeMismatch: param={}", e.getName());
 		return ApiResponse.onFailure(GeneralErrorCode.INVALID_TYPE_VALUE);
+	}
+
+	/**
+	 * @PreAuthorize 등 메서드 보안에서 발생한 권한 부족 예외.
+	 * 컨트롤러 메서드 실행 중(AOP) 던져지므로 DispatcherServlet이 먼저 받아 이 Advice로 들어온다.
+	 * 여기서 처리하지 않으면 핸들러를 못 찾은 Security 필터의 AccessDeniedHandler까지 가지 못하고
+	 * 아래 handleException(Exception.class)에 잡혀 500으로 나간다.
+	 */
+	@ExceptionHandler(AccessDeniedException.class)
+	public ApiResponse<Void> handleAccessDenied(AccessDeniedException e) {
+		log.warn("AccessDeniedException: {}", e.getMessage());
+		return ApiResponse.onFailure(GeneralErrorCode.FORBIDDEN);
 	}
 
 	/**
